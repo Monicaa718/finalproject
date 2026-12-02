@@ -2,6 +2,7 @@
 title: "Project proposal: diabetes in NHANES and state firearm mortality"
 author: "Monica Liu"
 date: 2026-11-19
+bibliography: refs.bib
 ---
 
 To: BST260 Teaching Team, Fall 2026
@@ -18,6 +19,11 @@ mortality has changed over time in different states, using a mixed-effects model
 Among US adults aged 40 and older, how is BMI associated with a diabetes
 diagnosis, after adjusting for age, sex, race/ethnicity, smoking history and
 physical activity?
+
+Diabetes is common in this population. An analysis of NHANES estimated that 12%
+to 14% of US adults had diabetes in 2011-2012, and that prevalence had risen
+since 1988-1994 [@Menke2015]. Excess body weight is the best-known risk factor
+that people can change, which is why I chose BMI as the exposure.
 
 ### Data and population
 
@@ -61,7 +67,9 @@ report the comparison whichever way it comes out.
 ### Limitations
 
 The outcome is a self-reported existing diagnosis, so people with undiagnosed
-diabetes are counted as not having it. The data are cross-sectional, so I cannot
+diabetes are counted as not having it. This is not a small group: in the
+2011-2012 survey, roughly a quarter to a third of adults with diabetes had not
+been diagnosed [@Menke2015]. The data are cross-sectional, so I cannot
 say whether high BMI came before the diagnosis. The package authors describe
 this dataset as suitable for teaching and not for research, so I will not present
 the estimates as national figures. Dropping incomplete cases may also bias the
@@ -73,6 +81,11 @@ results if missingness is related to health.
 
 How has the age-adjusted firearm mortality rate changed over time in US states,
 and how much do states differ in their level and in their trend?
+
+Nationally, the firearm death rate fell to a low in 2004 and then rose by about
+45% by 2021, and the increase was not spread evenly across the country
+[@Rees2022]. That study worked with national and county-level data. I want to
+see how the same period looks state by state.
 
 ### Data and population
 
@@ -123,3 +136,5 @@ provenance, descriptive statistics, figures, model results and limitations. I
 will also add a few small documented functions to the package for the steps I
 repeat, such as the cross-validated model comparison and the per-state trend
 summaries.
+
+## References
