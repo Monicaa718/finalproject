@@ -1,14 +1,24 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://monicaa718.github.io/finalproject/404.html</loc></url>
 <url><loc>https://monicaa718.github.io/finalproject/LICENSE-text.html</loc></url>
+<url><loc>https://monicaa718.github.io/finalproject/articles/firearm-mortality.html</loc></url>
 <url><loc>https://monicaa718.github.io/finalproject/articles/index.html</loc></url>
+<url><loc>https://monicaa718.github.io/finalproject/articles/nhanes-diabetes.html</loc></url>
 <url><loc>https://monicaa718.github.io/finalproject/articles/proposal.html</loc></url>
 <url><loc>https://monicaa718.github.io/finalproject/authors.html</loc></url>
 <url><loc>https://monicaa718.github.io/finalproject/index.html</loc></url>
+<url><loc>https://monicaa718.github.io/finalproject/reference/auc.html</loc></url>
+<url><loc>https://monicaa718.github.io/finalproject/reference/boot_metric.html</loc></url>
+<url><loc>https://monicaa718.github.io/finalproject/reference/brier.html</loc></url>
+<url><loc>https://monicaa718.github.io/finalproject/reference/calibration_table.html</loc></url>
 <url><loc>https://monicaa718.github.io/finalproject/reference/cdcfiremort.html</loc></url>
 <url><loc>https://monicaa718.github.io/finalproject/reference/cdcmurd.html</loc></url>
+<url><loc>https://monicaa718.github.io/finalproject/reference/cv_predict.html</loc></url>
+<url><loc>https://monicaa718.github.io/finalproject/reference/group_trends.html</loc></url>
 <url><loc>https://monicaa718.github.io/finalproject/reference/gunleg.html</loc></url>
 <url><loc>https://monicaa718.github.io/finalproject/reference/index.html</loc></url>
+<url><loc>https://monicaa718.github.io/finalproject/reference/make_folds.html</loc></url>
+<url><loc>https://monicaa718.github.io/finalproject/reference/roc_points.html</loc></url>
 <url><loc>https://monicaa718.github.io/finalproject/reference/waterborne.html</loc></url>
 </urlset>
 

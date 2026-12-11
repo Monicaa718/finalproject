@@ -15,11 +15,16 @@ Imports:
     stats,
     utils
 Suggests:
+    dplyr,
+    ggplot2,
     knitr,
-    testthat,
-    rmarkdown,
+    NHANES,
+    nlme,
     pkgdown,
-    quarto
+    quarto,
+    rmarkdown,
+    testthat,
+    xgboost
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
