@@ -35,9 +35,7 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/instructions.html">Instructions for BST260 projects, 2026</a></li>
-    <li><a class="dropdown-item" href="../articles/proposal.html">Project proposal: diabetes in NHANES and state firearm mortality</a></li>
-    <li><a class="dropdown-item" href="../articles/stubs.html">Stubs for BST260 projects, 2026</a></li>
+<li><a class="dropdown-item" href="../articles/proposal.html">Project proposal: diabetes in NHANES and state firearm mortality</a></li>
   </ul>
 </li>
       </ul>
@@ -79,7 +77,7 @@
 <p>Diabetes is common in this population. An analysis of NHANES estimated that 12% to 14% of US adults had diabetes in 2011-2012, and that prevalence had risen since 1988-1994 <span class="citation" data-cites="Menke2015">(<a href="#ref-Menke2015" role="doc-biblioref">Menke et al. 2015</a>)</span>. Excess body weight is the best-known risk factor that people can change, which is why I chose BMI as the exposure.</p>
 </section><section class="level3"><h3 id="data-and-population">Data and population<a class="anchor" aria-label="anchor" href="#data-and-population"></a>
 </h3>
-<p>The data are <code>NHANES::NHANES</code>, the teaching version of the 2009-2012 National Health and Nutrition Examination Survey. The unit of analysis is one participant, and I restrict to participants aged 40 or older.</p>
+<p>The data are <code><a href="https://rdrr.io/pkg/NHANES/man/NHANES.html" class="external-link">NHANES::NHANES</a></code>, the teaching version of the 2009-2012 National Health and Nutrition Examination Survey. The unit of analysis is one participant, and I restrict to participants aged 40 or older.</p>
 <p>This dataset was built by resampling the raw survey with replacement, so some participants appear more than once. I will keep one row per <code>ID</code> before doing anything else. Left in, the repeated rows would make the standard errors too small and could put the same person in both the training and the validation fold.</p>
 </section><section class="level3"><h3 id="variables">Variables<a class="anchor" aria-label="anchor" href="#variables"></a>
 </h3>

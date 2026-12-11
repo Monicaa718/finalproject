@@ -2,10 +2,8 @@ pandoc: '3.10'
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  instructions: instructions.html
   proposal: proposal.html
-  stubs: stubs.html
-last_built: 2026-11-20T02:00Z
+last_built: 2026-12-11T22:08Z
 urls:
   reference: https://monicaa718.github.io/finalproject/reference
   article: https://monicaa718.github.io/finalproject/articles

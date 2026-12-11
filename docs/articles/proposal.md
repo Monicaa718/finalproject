@@ -16,11 +16,19 @@ Among US adults aged 40 and older, how is BMI associated with a diabetes
 diagnosis, after adjusting for age, sex, race/ethnicity, smoking history
 and physical activity?
 
+Diabetes is common in this population. An analysis of NHANES estimated
+that 12% to 14% of US adults had diabetes in 2011-2012, and that
+prevalence had risen since 1988-1994 ([Menke et al.
+2015](#ref-Menke2015)). Excess body weight is the best-known risk factor
+that people can change, which is why I chose BMI as the exposure.
+
 ### Data and population
 
-The data are `NHANES::NHANES`, the teaching version of the 2009-2012
-National Health and Nutrition Examination Survey. The unit of analysis
-is one participant, and I restrict to participants aged 40 or older.
+The data are
+[`NHANES::NHANES`](https://rdrr.io/pkg/NHANES/man/NHANES.html), the
+teaching version of the 2009-2012 National Health and Nutrition
+Examination Survey. The unit of analysis is one participant, and I
+restrict to participants aged 40 or older.
 
 This dataset was built by resampling the raw survey with replacement, so
 some participants appear more than once. I will keep one row per `ID`
@@ -62,12 +70,14 @@ whichever way it comes out.
 ### Limitations
 
 The outcome is a self-reported existing diagnosis, so people with
-undiagnosed diabetes are counted as not having it. The data are
-cross-sectional, so I cannot say whether high BMI came before the
-diagnosis. The package authors describe this dataset as suitable for
-teaching and not for research, so I will not present the estimates as
-national figures. Dropping incomplete cases may also bias the results if
-missingness is related to health.
+undiagnosed diabetes are counted as not having it. This is not a small
+group: in the 2011-2012 survey, roughly a quarter to a third of adults
+with diabetes had not been diagnosed ([Menke et al.
+2015](#ref-Menke2015)). The data are cross-sectional, so I cannot say
+whether high BMI came before the diagnosis. The package authors describe
+this dataset as suitable for teaching and not for research, so I will
+not present the estimates as national figures. Dropping incomplete cases
+may also bias the results if missingness is related to health.
 
 ## Vignette 2: State trends in firearm mortality
 
@@ -75,6 +85,12 @@ missingness is related to health.
 
 How has the age-adjusted firearm mortality rate changed over time in US
 states, and how much do states differ in their level and in their trend?
+
+Nationally, the firearm death rate fell to a low in 2004 and then rose
+by about 45% by 2021, and the increase was not spread evenly across the
+country ([Rees et al. 2022](#ref-Rees2022)). That study worked with
+national and county-level data. I want to see how the same period looks
+state by state.
 
 ### Data and population
 
@@ -128,3 +144,15 @@ with data provenance, descriptive statistics, figures, model results and
 limitations. I will also add a few small documented functions to the
 package for the steps I repeat, such as the cross-validated model
 comparison and the per-state trend summaries.
+
+## References
+
+Menke, Andy, Sarah Casagrande, Linda Geiss, and Catherine C. Cowie.
+2015. “Prevalence of and Trends in Diabetes Among Adults in the United
+States, 1988-2012.” *JAMA* 314 (10): 1021–29.
+<https://doi.org/10.1001/jama.2015.10029>.
+
+Rees, Chris A., Michael C. Monuteaux, Isabella Steidley, et al. 2022.
+“Trends and Disparities in Firearm Fatalities in the United States,
+1990-2021.” *JAMA Network Open* 5 (11): e2244221.
+<https://doi.org/10.1001/jamanetworkopen.2022.44221>.
