@@ -163,7 +163,7 @@ was missing more often, so the prediction models, which need it, use the
 
 ```{r}
 #| label: table1
-#| code-summary: "Summarise participants by diabetes status"
+#| code-summary: "Summarize participants by diabetes status"
 describe <- function(d) {
   mean_sd <- function(x) paste0(num(mean(x, na.rm = TRUE), 1), " (", num(sd(x, na.rm = TRUE), 1), ")")
   c(
@@ -272,8 +272,9 @@ the odds of a diabetes diagnosis (95% CI `r num(or$lower[1])` to
 `r num(or$upper[1])`), comparing people of the same age, sex, race/ethnicity,
 smoking history and activity level. Without any adjustment the odds ratio was
 `r num(or_crude$estimate)` (`r num(or_crude$lower)` to `r num(or_crude$upper)`),
-so the confounders I measured were not what produced the association. If
-anything, adjusting for them made it slightly stronger.
+so the association did not weaken once these variables were held fixed. I
+would not read much into the small increase, because an odds ratio can shift
+when other predictors are added even if they are not confounders.
 
 The other rows are not the focus, but two things stand out. Odds rose by about
 `r num(100 * (or$estimate[2] - 1), 0)`% with each year of age. And at the same
@@ -368,7 +369,9 @@ chosen person with a diagnosis gets a higher predicted risk than a randomly
 chosen person without one, so 0.5 is a coin flip and 1 is perfect ranking. The
 Brier score is the mean squared error of the predicted probabilities, and lower
 is better. Intervals come from 2,000 bootstrap resamples of the cross-validated
-predictions, with both models evaluated on the same resamples.
+predictions, with both models evaluated on the same resamples. The models are
+not refitted within each resample, so the intervals reflect uncertainty about
+who is being predicted but not the extra variability that comes from training.
 
 ```{r}
 #| label: performance
@@ -520,7 +523,7 @@ built into the package, so none of the percentages here should be read as
 national estimates. The confidence intervals also ignore the clustered survey
 design and are probably somewhat too narrow.
 
-I analysed complete cases. Few participants were dropped
+I analyzed complete cases. Few participants were dropped
 (`r count(nrow(adults) - nrow(pred_data))` of `r count(nrow(adults))` even for the
 prediction models), but if missing measurements are related to health the
 estimates could still be biased. Age is recorded as 80 for everyone aged 80 or

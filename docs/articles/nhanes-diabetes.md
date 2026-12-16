@@ -172,7 +172,7 @@ recorded (95% of the 2,879).
 
 ## Descriptive statistics
 
-Summarise participants by diabetes status
+Summarize participants by diabetes status
 
 ``` r
 
@@ -322,8 +322,9 @@ Each additional 5 kg/m² of BMI was associated with 1.58 times the odds
 of a diabetes diagnosis (95% CI 1.46 to 1.70), comparing people of the
 same age, sex, race/ethnicity, smoking history and activity level.
 Without any adjustment the odds ratio was 1.47 (1.37 to 1.58), so the
-confounders I measured were not what produced the association. If
-anything, adjusting for them made it slightly stronger.
+association did not weaken once these variables were held fixed. I would
+not read much into the small increase, because an odds ratio can shift
+when other predictors are added even if they are not confounders.
 
 The other rows are not the focus, but two things stand out. Odds rose by
 about 5% with each year of age. And at the same BMI and age, every other
@@ -428,7 +429,9 @@ than a randomly chosen person without one, so 0.5 is a coin flip and 1
 is perfect ranking. The Brier score is the mean squared error of the
 predicted probabilities, and lower is better. Intervals come from 2,000
 bootstrap resamples of the cross-validated predictions, with both models
-evaluated on the same resamples.
+evaluated on the same resamples. The models are not refitted within each
+resample, so the intervals reflect uncertainty about who is being
+predicted but not the extra variability that comes from training.
 
 Compute AUC and Brier score with bootstrap intervals
 
@@ -609,7 +612,7 @@ reweighting built into the package, so none of the percentages here
 should be read as national estimates. The confidence intervals also
 ignore the clustered survey design and are probably somewhat too narrow.
 
-I analysed complete cases. Few participants were dropped (138 of 2,879
+I analyzed complete cases. Few participants were dropped (138 of 2,879
 even for the prediction models), but if missing measurements are related
 to health the estimates could still be biased. Age is recorded as 80 for
 everyone aged 80 or older (242 participants), which blurs its effect

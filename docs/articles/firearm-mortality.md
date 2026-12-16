@@ -119,7 +119,7 @@ section.
 
 ## Descriptive statistics
 
-Summarise state rates in each year
+Summarize state rates in each year
 
 ``` r
 
@@ -206,17 +206,17 @@ a peak around 2021 and then fall slightly. Mississippi and the District
 of Columbia are near the top and Massachusetts is at the
 bottom.](firearm-mortality_files/figure-html/fig-trajectories-1.png)
 
-Figure 1: Age-adjusted firearm death rates by state. Each grey line is
-one state from 2014 to 2024, and the grey dots are the same states in
+Figure 1: Age-adjusted firearm death rates by state. Each gray line is
+one state from 2014 to 2024, and the gray dots are the same states in
 2005. No data are available for 2006 to 2013.
 
-## Modelling the trend
+## Modeling the trend
 
 I model the logarithm of the death rate. Rates cannot be negative, and
 changes in them are more naturally read as proportions: going from 4 to
 5 and from 20 to 25 are both a 25% rise. On the log scale the
 coefficient for year translates directly into a percentage change per
-year. Year is centred on 2019, the middle of the period, so that each
+year. Year is centered on 2019, the middle of the period, so that each
 intercept is a level in 2019.
 
 ### From one line to one line per state
@@ -247,7 +247,7 @@ slopes <- lme(log_rate ~ year_c, random = ~ year_c | Location, data = model_data
 # Does letting trends vary by state improve the fit?
 slope_test <- anova(intercepts, slopes)
 
-# Same model, allowing a state's errors in neighbouring years to be correlated
+# Same model, allowing a state's errors in neighboring years to be correlated
 correlated <- update(slopes, correlation = corAR1(form = ~ YEAR | Location))
 phi <- coef(correlated$modelStruct$corStruct, unconstrained = FALSE)
 
@@ -298,10 +298,13 @@ treats the large, permanent differences between states as if they were
 random noise around a single line. Once each state is compared with
 itself over time, the interval tightens considerably. Allowing the trend
 to differ by state fits clearly better than a shared trend
-(likelihood-ratio statistic 31.3, p \< 0.001), and it widens the
-interval a little, to 2.3% to 3.2%, because the model now admits that
-the average trend is an average over states that really do differ. I
-take the random-slope model as the main one.
+(likelihood-ratio statistic 31.3, p \< 0.001). The p-value is
+approximate, because the simpler model sets a variance to zero, which is
+the edge of its allowed range, but the usual test is cautious in that
+situation and the statistic here is large. Letting trends differ also
+widens the interval a little, to 2.3% to 3.2%, because the model now
+admits that the average trend is an average over states that really do
+differ. I take the random-slope model as the main one.
 
 Rates in consecutive years within a state are also likely to move
 together. A version of the model that allows for this found a
@@ -469,14 +472,14 @@ compare <- bind_rows(
 ) |>
   mutate(what = factor(what, levels = unique(what)))
 
-averages <- compare |> group_by(what) |> summarise(centre = mean(mixed))
+averages <- compare |> group_by(what) |> summarise(average = mean(mixed))
 named <- filter(compare, what == "Change per year (%)",
                 Location %in% c("District of Columbia", "New Jersey"))
 
 ggplot(compare, aes(separate, mixed)) +
   geom_abline(linetype = "dotted", colour = "grey50") +
-  geom_vline(data = averages, aes(xintercept = centre), colour = "grey85") +
-  geom_hline(data = averages, aes(yintercept = centre), colour = "grey85") +
+  geom_vline(data = averages, aes(xintercept = average), colour = "grey85") +
+  geom_hline(data = averages, aes(yintercept = average), colour = "grey85") +
   geom_point(colour = "#2c6e91", alpha = 0.8, size = 2) +
   geom_text(data = filter(named, Location == "District of Columbia"),
             aes(label = Location), hjust = 1, nudge_x = -0.25, size = 3.3) +
@@ -566,7 +569,7 @@ or roughly 10%.
 
 ## Limitations
 
-The table gives death counts but no population sizes, so I modelled the
+The table gives death counts but no population sizes, so I modeled the
 published rates directly and did not fit a model for counts. Every state
 therefore carries the same weight, whether it has half a million
 residents or forty million. The results describe the typical state, not
@@ -583,7 +586,7 @@ follow different patterns across places and groups ([Rees et al.
 2022](#ref-Rees2022)), and a state’s overall trend can hide the two
 moving in different directions.
 
-The trend is summarised by a straight line on the log scale, which the
+The trend is summarized by a straight line on the log scale, which the
 previous section shows is too simple for a decade that includes the
 surge of 2020 and 2021. Eleven years is also a short run, and with 2006
 to 2013 missing I cannot connect this period to the earlier low point

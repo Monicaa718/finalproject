@@ -18,13 +18,14 @@ Suggests:
     dplyr,
     ggplot2,
     knitr,
-    NHANES,
+    NHANES (>= 2.1.4),
     nlme,
     pkgdown,
     plotly,
     quarto,
     reactable,
     rmarkdown,
+    scales,
     testthat,
     xgboost
 License: Artistic-2.0

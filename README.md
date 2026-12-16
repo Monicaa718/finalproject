@@ -6,7 +6,7 @@ with a pkgdown website.
 
 Website: <https://monicaa718.github.io/finalproject/>
 
-If you have a minute, the main results are summarised on this page. If you have
+If you have a minute, the main results are summarized on this page. If you have
 ten, each analysis is a single article that opens with an abstract, and the code
 behind every table and figure can be unfolded where it appears.
 

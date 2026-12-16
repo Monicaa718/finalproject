@@ -14,6 +14,6 @@ data.frame
 
 ## Note
 
-This data frame describes murder rates over time in the 50 states and
-D.C. The dataset is available at
+This data frame describes firearm mortality rates over time in the 50
+states and D.C. The dataset is available at
 <https://www.cdc.gov/nchs/state-stats/deaths/firearms.html>
