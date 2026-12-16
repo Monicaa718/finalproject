@@ -21,7 +21,9 @@ Suggests:
     NHANES,
     nlme,
     pkgdown,
+    plotly,
     quarto,
+    reactable,
     rmarkdown,
     testthat,
     xgboost

@@ -380,6 +380,74 @@ knitr::kable(
 The five states with the slowest and the five with the fastest estimated
 trends. {.table .caption-top}
 
+### Explore every state
+
+The table above has room for only ten states. The chart below shows all
+51 at once, with each state’s level in 2019 set against how fast its
+rate was changing. Hover over a point to see which state it is. The
+drift upward from left to right is the positive correlation between
+level and trend described above.
+
+Draw an interactive chart of level against trend
+
+``` r
+
+explore <- states |>
+  mutate(
+    rate_2019 = exp(level_mixed),
+    change = as_percent(slope_mixed),
+    hover = paste0("<b>", Location, "</b><br>Rate in 2019: ", num(rate_2019),
+                   " per 100,000<br>Change per year: ", num(change), "%")
+  )
+
+plotly::plot_ly(
+  explore, x = ~rate_2019, y = ~change, text = ~hover, hoverinfo = "text",
+  type = "scatter", mode = "markers",
+  marker = list(color = "#2c6e91", size = 10, opacity = 0.8)
+) |>
+  plotly::layout(
+    xaxis = list(title = "Fitted rate in 2019 (deaths per 100,000)"),
+    yaxis = list(title = "Change per year (%)")
+  ) |>
+  plotly::config(displayModeBar = FALSE)
+```
+
+Figure 2: Fitted rate in 2019 against the estimated change per year for
+each state, both from the mixed model. Hover over a point for details.
+
+The next table gives the same estimates for every state, together with
+the published rates at the start and end of the period. Click a column
+heading to sort by it, or type a state’s name in the search box.
+
+Build a sortable table of every state
+
+``` r
+
+all_states <- data.frame(
+  state = explore$Location,
+  rate_2014 = unname(rate_in(2014)[explore$Location]),
+  rate_2024 = unname(rate_in(2024)[explore$Location]),
+  fitted_2019 = round(explore$rate_2019, 1),
+  change_alone = round(as_percent(explore$slope_separate), 1),
+  change_mixed = round(explore$change, 1)
+)
+
+reactable::reactable(
+  all_states,
+  columns = list(
+    state = reactable::colDef(name = "State", minWidth = 150),
+    rate_2014 = reactable::colDef(name = "Rate in 2014"),
+    rate_2024 = reactable::colDef(name = "Rate in 2024"),
+    fitted_2019 = reactable::colDef(name = "Fitted rate in 2019"),
+    change_alone = reactable::colDef(name = "Change per year, fitted alone (%)"),
+    change_mixed = reactable::colDef(name = "Change per year, mixed model (%)")
+  ),
+  defaultColDef = reactable::colDef(format = reactable::colFormat(digits = 1)),
+  defaultSorted = list(change_mixed = "desc"),
+  searchable = TRUE, defaultPageSize = 10, striped = TRUE, compact = TRUE
+)
+```
+
 ### What does the mixed model change for individual states?
 
 Fitting a separate regression to each state uses only that state’s
@@ -426,7 +494,7 @@ For the yearly change, the points form a flatter line than the diagonal,
 with the District of Columbia and New Jersey pulled furthest toward the
 average.](firearm-mortality_files/figure-html/fig-shrinkage-1.png)
 
-Figure 2: Each point is a state. Points on the dotted diagonal have the
+Figure 3: Each point is a state. Points on the dotted diagonal have the
 same estimate from a separate regression and from the mixed model. The
 vertical and horizontal lines mark the average across states.
 
@@ -480,7 +548,7 @@ residual_sd <- sds[["residual"]]
 2019, rise well above it in 2020 and 2021, and fall below it by
 2024.](firearm-mortality_files/figure-html/fig-shape-1.png)
 
-Figure 3: Typical state rate in each year (points, the geometric mean
+Figure 4: Typical state rate in each year (points, the geometric mean
 across states) against the straight-line trend from the mixed model.
 
 Not entirely. The typical rate rose gently from 2014 to 2019, jumped by

@@ -56,8 +56,9 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="finalproject">finalproject<a class="anchor" aria-label="anchor" href="#finalproject"></a>
 </h1></div>
-<p>This is my final project for BST 260 (Introduction to Data Science, Fall 2026). It is an R package with a pkgdown website, and it contains two data analyses, each on a different public health dataset.</p>
+<p>Welcome. This is my final project for BST 260 (Introduction to Data Science, Fall 2026): two short analyses of public health data, packaged as an R package with a pkgdown website.</p>
 <p>Website: <a href="https://monicaa718.github.io/finalproject/" class="uri">https://monicaa718.github.io/finalproject/</a></p>
+<p>If you have a minute, the main results are summarised on this page. If you have ten, each analysis is a single article that opens with an abstract, and the code behind every table and figure can be unfolded where it appears.</p>
 <div class="section level2">
 <h2 id="objectives">Objectives<a class="anchor" aria-label="anchor" href="#objectives"></a>
 </h2>
@@ -75,41 +76,57 @@
 <div class="section level3">
 <h3 id="bmi-and-diabetes">BMI and diabetes<a class="anchor" aria-label="anchor" href="#bmi-and-diabetes"></a>
 </h3>
-<p><a href="https://monicaa718.github.io/finalproject/articles/nhanes-diabetes.html">Read the full analysis</a></p>
+<p><img src="reference/figures/diabetes-by-bmi.png" alt="Share of adults aged 40 and older with a diabetes diagnosis in four BMI groups, rising from about 9 percent under 25 to about 32 percent at 35 or more." width="560"></p>
 <ul>
 <li>Of 2,842 adults, 17% reported a diabetes diagnosis. The share rose from 9% of those with a BMI under 25 to 32% of those at 35 or above.</li>
 <li>After adjustment, each additional 5 kg/m² of BMI was associated with 1.58 times the odds of diabetes (95% CI 1.46 to 1.70).</li>
 <li>In 10-fold cross-validation, logistic regression (AUC 0.74) predicted at least as well as XGBoost (AUC 0.73). With a handful of routine predictors, the simpler model was enough.</li>
 </ul>
+<p><a href="https://monicaa718.github.io/finalproject/articles/nhanes-diabetes.html">Read the full analysis of BMI and diabetes</a></p>
 </div>
 <div class="section level3">
 <h3 id="state-trends-in-firearm-mortality">State trends in firearm mortality<a class="anchor" aria-label="anchor" href="#state-trends-in-firearm-mortality"></a>
 </h3>
-<p><a href="https://monicaa718.github.io/finalproject/articles/firearm-mortality.html">Read the full analysis</a></p>
+<p><img src="reference/figures/state-trajectories.png" alt="Age-adjusted firearm death rates for every state from 2014 to 2024, with most states rising to a peak around 2021. Mississippi and the District of Columbia are near the top and Massachusetts is at the bottom." width="640"></p>
 <ul>
 <li>The median state rate rose from 11.5 deaths per 100,000 people in 2014 to a peak of 16.3 in 2021 and was 14.2 in 2024. The average increase was 2.7% per year (95% CI 2.3% to 3.2%), although a straight line misses the 2020-2021 surge and the decline since.</li>
 <li>States differ far more in level than in trend. Fitted rates for 2019 range from 3.5 per 100,000 in Massachusetts to 24.6 in Mississippi.</li>
 <li>A mixed-effects model left the state levels unchanged but pulled the most extreme state trends toward the average, so ranking states by trends from separate regressions would overstate how different they are.</li>
 </ul>
+<p><a href="https://monicaa718.github.io/finalproject/articles/firearm-mortality.html">Read the full analysis of firearm mortality</a>, which includes an interactive chart and a sortable table covering every state.</p>
 <p>Both analyses are descriptive. The NHANES table is a teaching dataset with a self-reported diagnosis, and the firearm data contain no state characteristics, so neither supports causal claims. Each article ends with a fuller account of its limitations.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="what-is-in-the-package">What is in the package<a class="anchor" aria-label="anchor" href="#what-is-in-the-package"></a>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" aria-label="anchor" href="#where-to-go-next"></a>
 </h2>
 <ul>
-<li>The two analysis articles and the original <a href="https://monicaa718.github.io/finalproject/articles/proposal.html">proposal</a>.</li>
-<li>Small functions used by the articles: <code><a href="reference/make_folds.html">make_folds()</a></code>, <code><a href="reference/cv_predict.html">cv_predict()</a></code>, <code><a href="reference/auc.html">auc()</a></code>, <code><a href="reference/brier.html">brier()</a></code>, <code><a href="reference/roc_points.html">roc_points()</a></code>, <code><a href="reference/calibration_table.html">calibration_table()</a></code>, <code><a href="reference/boot_metric.html">boot_metric()</a></code> and <code><a href="reference/group_trends.html">group_trends()</a></code>. They are documented in the <a href="https://monicaa718.github.io/finalproject/reference/index.html">reference</a>.</li>
-<li>The datasets supplied with the course template, including <code>cdcfiremort</code>, which the second analysis uses.</li>
+<li>The two articles above are the place to start.</li>
+<li>The original <a href="https://monicaa718.github.io/finalproject/articles/proposal.html">proposal</a> shows what I set out to do before looking at the data.</li>
+<li>The <a href="https://monicaa718.github.io/finalproject/reference/index.html">reference</a> documents the small functions the articles rely on, such as <code><a href="reference/cv_predict.html">cv_predict()</a></code> for cross-validation and <code><a href="reference/group_trends.html">group_trends()</a></code> for state-by-state trends, and the datasets supplied with the course template.</li>
+<li>Questions and corrections are welcome as <a href="https://github.com/Monicaa718/finalproject/issues" class="external-link">issues on GitHub</a>.</li>
 </ul>
-</div>
-<div class="section level2">
-<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
-</h2>
+<p>To run the analyses yourself, install the package and open the articles’ source files in <code>vignettes/</code>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://devtools.r-lib.org/reference/install-deprecated.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"Monicaa718/finalproject"</span><span class="op">)</span></span></code></pre></div>
-<p>The articles also use the NHANES, xgboost, nlme, dplyr and ggplot2 packages.</p>
+<p>The articles also use the NHANES, xgboost, nlme, dplyr, ggplot2, plotly and reactable packages.</p>
+</div>
+<div class="section level2">
+<h2 id="sources-and-further-reading">Sources and further reading<a class="anchor" aria-label="anchor" href="#sources-and-further-reading"></a>
+</h2>
+<ul>
+<li>Menke A, Casagrande S, Geiss L, Cowie CC. Prevalence of and trends in diabetes among adults in the United States, 1988-2012. <em>JAMA</em> 2015. <a href="https://doi.org/10.1001/jama.2015.10029" class="external-link uri">https://doi.org/10.1001/jama.2015.10029</a>
+</li>
+<li>Rees CA, Monuteaux MC, Steidley I, et al. Trends and disparities in firearm fatalities in the United States, 1990-2021. <em>JAMA Network Open</em> 2022. <a href="https://doi.org/10.1001/jamanetworkopen.2022.44221" class="external-link uri">https://doi.org/10.1001/jamanetworkopen.2022.44221</a>
+</li>
+<li>Chen T, Guestrin C. XGBoost: a scalable tree boosting system. <em>KDD</em> 2016. <a href="https://doi.org/10.1145/2939672.2939785" class="external-link uri">https://doi.org/10.1145/2939672.2939785</a>
+</li>
+<li>The NHANES R package, the source of the diabetes data: <a href="https://CRAN.R-project.org/package=NHANES" class="external-link uri">https://CRAN.R-project.org/package=NHANES</a>
+</li>
+<li>CDC Stats of the States, the source of the firearm mortality data: <a href="https://www.cdc.gov/nchs/state-stats/deaths/firearms.html" class="external-link uri">https://www.cdc.gov/nchs/state-stats/deaths/firearms.html</a>
+</li>
+</ul>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

@@ -329,6 +329,70 @@ knitr::kable(
 )
 ```
 
+### Explore every state
+
+The table above has room for only ten states. The chart below shows all 51 at
+once, with each state's level in 2019 set against how fast its rate was
+changing. Hover over a point to see which state it is. The drift upward from
+left to right is the positive correlation between level and trend described
+above.
+
+```{r}
+#| label: fig-level-trend
+#| code-summary: "Draw an interactive chart of level against trend"
+#| fig-cap: "Fitted rate in 2019 against the estimated change per year for each state, both from the mixed model. Hover over a point for details."
+explore <- states |>
+  mutate(
+    rate_2019 = exp(level_mixed),
+    change = as_percent(slope_mixed),
+    hover = paste0("<b>", Location, "</b><br>Rate in 2019: ", num(rate_2019),
+                   " per 100,000<br>Change per year: ", num(change), "%")
+  )
+
+plotly::plot_ly(
+  explore, x = ~rate_2019, y = ~change, text = ~hover, hoverinfo = "text",
+  type = "scatter", mode = "markers",
+  marker = list(color = "#2c6e91", size = 10, opacity = 0.8)
+) |>
+  plotly::layout(
+    xaxis = list(title = "Fitted rate in 2019 (deaths per 100,000)"),
+    yaxis = list(title = "Change per year (%)")
+  ) |>
+  plotly::config(displayModeBar = FALSE)
+```
+
+The next table gives the same estimates for every state, together with the
+published rates at the start and end of the period. Click a column heading to
+sort by it, or type a state's name in the search box.
+
+```{r}
+#| label: all-states
+#| code-summary: "Build a sortable table of every state"
+all_states <- data.frame(
+  state = explore$Location,
+  rate_2014 = unname(rate_in(2014)[explore$Location]),
+  rate_2024 = unname(rate_in(2024)[explore$Location]),
+  fitted_2019 = round(explore$rate_2019, 1),
+  change_alone = round(as_percent(explore$slope_separate), 1),
+  change_mixed = round(explore$change, 1)
+)
+
+reactable::reactable(
+  all_states,
+  columns = list(
+    state = reactable::colDef(name = "State", minWidth = 150),
+    rate_2014 = reactable::colDef(name = "Rate in 2014"),
+    rate_2024 = reactable::colDef(name = "Rate in 2024"),
+    fitted_2019 = reactable::colDef(name = "Fitted rate in 2019"),
+    change_alone = reactable::colDef(name = "Change per year, fitted alone (%)"),
+    change_mixed = reactable::colDef(name = "Change per year, mixed model (%)")
+  ),
+  defaultColDef = reactable::colDef(format = reactable::colFormat(digits = 1)),
+  defaultSorted = list(change_mixed = "desc"),
+  searchable = TRUE, defaultPageSize = 10, striped = TRUE, compact = TRUE
+)
+```
+
 ### What does the mixed model change for individual states?
 
 Fitting a separate regression to each state uses only that state's eleven
